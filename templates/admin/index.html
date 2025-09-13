@@ -1,0 +1,337 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block content %}
+<style>
+:root {
+  --accent: #5568ff;
+  --muted: #e0e4ff; 
+  --card-bg: #ffffff;
+  --container-bg: #4a6cff; 
+  --glass: rgba(255,255,255,0.08);
+}
+
+body {
+  font-family: "Inter", "Segoe UI", system-ui, Arial;
+  background: #e5ebff;
+  margin:0;
+}
+
+.container {
+  width: 80%;
+  margin: 30px auto;
+  background: var(--container-bg);
+  border-radius: 16px;
+  padding: 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  color: white;
+}
+
+.employee-details {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #f0f2ff;
+}
+
+/* Header */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+  background: linear-gradient(135deg,#5568ff,#6a5cff);
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.hero-logo {
+  font-size: 32px;
+  font-weight: 800;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.2);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.hero p {
+  margin: 4px 0 0 0;
+  font-size: 14px;
+  opacity:0.9;
+}
+
+/* Stat Cards */
+.cards {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.card {
+  flex: 1;
+  min-width: 180px;
+  padding: 20px;
+  border-radius: 12px;
+  background: white;
+  color: #222;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.card .label {
+  font-size: 13px;
+  color: #555;
+}
+
+.card .value {
+  font-size: 32px;
+  font-weight: 800;
+  margin-top: 8px;
+  color: #222;
+}
+
+/* Charts */
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+  gap: 24px;
+}
+
+.chart-box {
+  padding: 18px;
+  border-radius: 12px;
+  background: white;
+  color: #222;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 260px;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.chart-box:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+}
+
+.chart-box h4 {
+  margin: 0 0 12px 0;
+  text-align: center;
+  font-weight: 700;
+  color: #222;
+}
+
+/* Filter */
+.chart-filter {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+.chart-filter select {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Big Charts */
+.big-charts {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.big-chart-box {
+  padding: 24px;
+  border-radius: 16px;
+  background: white;
+  color: #222;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.big-chart-box:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+}
+
+.footer {
+  text-align: center;
+  font-size: 13px;
+  color: #e0e4ff;
+  margin-top: 12px;
+}
+
+@media(max-width: 980px) {
+  .cards { flex-direction: column; }
+  .employee-details { flex-direction: column; }
+}
+</style>
+
+<div class="container">
+  <!-- Employee Details -->
+  <div class="employee-details">
+    <div>Employee Name: John Doe</div>
+    <div>Department: IT</div>
+    <div>Email: john.doe@example.com</div>
+  </div>
+
+  <!-- Header -->
+  <div class="hero">
+    <div class="hero-logo">EMS</div>
+    <div>
+      <h1>Employee Management Dashboard</h1>
+      <p>Quick overview & live stats</p>
+    </div>
+  </div>
+
+  <!-- Stat Cards -->
+  <div class="cards">
+    <div class="card">
+      <div class="label">Employees</div>
+      <div class="value" id="empCount">120</div>
+    </div>
+    <div class="card">
+      <div class="label">Departments</div>
+      <div class="value" id="deptCount">8</div>
+    </div>
+    <div class="card">
+      <div class="label">Attendance Records</div>
+      <div class="value" id="attCount">340</div>
+    </div>
+    <div class="card">
+      <div class="label">Performance Reviews</div>
+      <div class="value" id="perfCount">78</div>
+    </div>
+  </div>
+
+  <!-- Small Charts -->
+  <div class="charts">
+    <div class="chart-box">
+      <h4>Records Overview</h4>
+      <canvas id="barChart" height="180"></canvas>
+    </div>
+    <div class="chart-box">
+      <h4>Data Distribution</h4>
+      <canvas id="doughnutChart" height="180"></canvas>
+    </div>
+    <div class="chart-box">
+      <h4>Attendance Trend</h4>
+      <canvas id="lineChart" height="180"></canvas>
+    </div>
+    <div class="chart-box">
+      <h4>Performance Comparison</h4>
+      <canvas id="radarChart" height="180"></canvas>
+    </div>
+  </div>
+
+  <!-- Big Charts with Filter -->
+  <div class="big-charts">
+    <div class="chart-filter">
+      <label for="chartFilter" style="margin-right:8px;">Select Timeframe:</label>
+      <select id="chartFilter">
+        <option value="month">This Month</option>
+        <option value="lastMonth">Last Month</option>
+        <option value="year">This Year</option>
+      </select>
+    </div>
+
+    <div class="big-chart-box">
+      <h4>Revenue Overview</h4>
+      <canvas id="bigChart1" height="220"></canvas>
+    </div>
+
+    <div class="big-chart-box">
+      <h4>Employee Productivity</h4>
+      <canvas id="bigChart2" height="220"></canvas>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    © {{ now.year }} — Employee Management System • Built with Django
+  </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+<script>
+const emp=120, dept=8, att=340, perf=78;
+
+// Small charts
+new Chart(document.getElementById('barChart').getContext('2d'),{
+  type:'bar',
+  data:{ labels:['Employees','Departments','Attendance','Performance'], datasets:[{data:[emp,dept,att,perf], backgroundColor:['#5568ff','#20c997','#ffc107','#e83e8c']}]},
+  options:{ responsive:true, plugins:{ legend:{display:false}, datalabels:{color:'#222',anchor:'end',align:'end',font:{weight:'bold',size:16}} }, scales:{ y:{ beginAtZero:true } } }, plugins:[ChartDataLabels]
+});
+new Chart(document.getElementById('doughnutChart').getContext('2d'),{
+  type:'doughnut',
+  data:{ labels:['Employees','Departments','Attendance','Performance'], datasets:[{data:[emp,dept,att,perf], backgroundColor:['#17a2b8','#20c997','#fd7e14','#d63384']}]},
+  options:{ responsive:true, plugins:{ legend:{position:'bottom'}, datalabels:{color:'white',font:{weight:'bold',size:14}} } }, plugins:[ChartDataLabels]
+});
+new Chart(document.getElementById('lineChart').getContext('2d'),{
+  type:'line',
+  data:{ labels:['Jan','Feb','Mar','Apr','May'], datasets:[{label:'Attendance', data:[60,70,80,65,90], borderColor:'#20c997', backgroundColor:'rgba(32,201,151,0.15)', fill:true, tension:0.4}]},
+  options:{ responsive:true, plugins:{ legend:{display:false}, datalabels:{display:false} }, scales:{ y:{ beginAtZero:true } } }, plugins:[ChartDataLabels]
+});
+new Chart(document.getElementById('radarChart').getContext('2d'),{
+  type:'radar',
+  data:{ labels:['Quality','Punctuality','Efficiency','Communication','Teamwork'], datasets:[{label:'Performance', data:[80,70,90,75,85], backgroundColor:'rgba(232,62,140,0.3)', borderColor:'#e83e8c', borderWidth:2}]},
+  options:{ responsive:true, plugins:{ legend:{display:false} } }
+});
+
+// Big charts
+let bigChart1 = new Chart(document.getElementById('bigChart1').getContext('2d'),{
+  type:'line',
+  data:{ labels:['Week 1','Week 2','Week 3','Week 4'], datasets:[{label:'Revenue', data:[5000,7000,6000,8000], borderColor:'#5568ff', backgroundColor:'rgba(85,104,255,0.2)', fill:true, tension:0.3}]},
+  options:{ responsive:true, plugins:{ legend:{display:false}, datalabels:{display:false} } }, plugins:[ChartDataLabels]
+});
+
+let bigChart2 = new Chart(document.getElementById('bigChart2').getContext('2d'),{
+  type:'bar',
+  data:{ labels:['IT','HR','Sales','Finance','Marketing'], datasets:[{label:'Productivity', data:[80,75,90,70,85], backgroundColor:'#20c997'}]},
+  options:{ responsive:true, plugins:{ legend:{display:false}, datalabels:{color:'#222',anchor:'end',align:'end',font:{weight:'bold',size:14}} } }, plugins:[ChartDataLabels]
+});
+
+// Filter functionality
+document.getElementById('chartFilter').addEventListener('change', function(){
+  const val = this.value;
+  if(val==='month'){
+    bigChart1.data.datasets[0].data = [5000,7000,6000,8000];
+    bigChart2.data.datasets[0].data = [80,75,90,70,85];
+  } else if(val==='lastMonth'){
+    bigChart1.data.datasets[0].data = [4000,6500,5500,7000];
+    bigChart2.data.datasets[0].data = [75,70,85,65,80];
+  } else if(val==='year'){
+    bigChart1.data.datasets[0].data = [20000,25000,22000,27000];
+    bigChart2.data.datasets[0].data = [80,78,90,72,88];
+  }
+  bigChart1.update();
+  bigChart2.update();
+});
+</script>
+{% endblock %}

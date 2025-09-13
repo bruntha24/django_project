@@ -1,0 +1,24 @@
+[
+  {
+    "model": "employees.employee",
+    "pk": 1,
+    "fields": {
+      "first_name": "John",
+      "last_name": "Doe",
+      "email": "john32@example.com",
+      "hire_date": "2025-08-01",
+      "department": 1
+    }
+  },
+  {
+    "model": "employees.employee",
+    "pk": 2,
+    "fields": {
+      "first_name": "Alice",
+      "last_name": "Smith",
+      "email": "alice32@example.com",
+      "hire_date": "2025-09-01",
+      "department": 1
+    }
+  }
+]
